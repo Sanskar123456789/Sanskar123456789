@@ -53,6 +53,10 @@ Open to relocating to the Netherlands, Germany, Singapore or the UAE.
 
 </details>
 
+## Languages
+
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sanskar123456789&langs_count=6&bg_color=f7f7f5&title_color=2b44e0&text_color=15181e&hide_border=true&border_radius=12&card_width=420&custom_title=Languages%20in%20my%20public%20repos" alt="Languages in my public repos: TypeScript, JavaScript, HTML, Java, SCSS, CSS">
+
 ## Featured project: [rag](https://github.com/Sanskar123456789/rag)
 
 A retrieval-augmented generation pipeline built from scratch in Node.js. It splits documents into chunks, embeds them locally with Ollama, finds the chunks closest to a question, and answers with citations to the source files.
