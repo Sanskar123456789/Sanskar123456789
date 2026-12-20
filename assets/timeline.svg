@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="Career timeline: Navtech Feb 2023 to Oct 2024, Mobius by Gaian Oct 2024 to Nov 2025, Lloyds Technology Centre Nov 2025 to present">
+  <style>
+    .f { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .seg { transform-box: fill-box; transform-origin: left; animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
+    .s2 { animation-delay: .25s; } .s3 { animation-delay: .5s; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .lbl { opacity: 0; animation: fade .5s both; }
+    .d1 { animation-delay: .7s; } .d2 { animation-delay: .95s; } .d3 { animation-delay: 1.2s; }
+    @keyframes fade { to { opacity: 1; } }
+    .co { font-size: 16px; font-weight: 700; }
+    .mo { font-size: 13px; }
+    .tick { font-size: 12px; fill: #5e6573; }
+    .now { animation: pulse 1.8s ease-out 1.6s infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.2); } }
+  </style>
+  <rect width="900" height="150" rx="12" fill="#f7f7f5"/>
+  <g class="f">
+    <rect class="seg" x="24" y="28" width="356" height="66" fill="#9aa6ee"/>
+    <rect class="seg s2" x="383" y="28" width="230" height="66" fill="#5e72e8"/>
+    <rect class="seg s3" x="616" y="28" width="260" height="66" fill="#2b44e0"/>
+    <g class="lbl d1"><text class="co" x="38" y="57" fill="#15181e">Navtech</text><text class="mo" x="38" y="78" fill="#15181e">20 months · Next.js, Node.js, Angular</text></g>
+    <g class="lbl d2"><text class="co" x="397" y="57" fill="#fff">Mobius by Gaian</text><text class="mo" x="397" y="78" fill="#fff">13 months · Svelte, Node.js</text></g>
+    <g class="lbl d3"><text class="co" x="630" y="57" fill="#fff">Lloyds Technology Centre</text><text class="mo" x="630" y="78" fill="#fff">now · SQL Server, React, CI/CD</text></g>
+    <circle cx="858" cy="61" r="5" fill="#fff"/><circle class="now" cx="858" cy="61" r="5" fill="#fff"/>
+    <line x1="24" y1="108" x2="24" y2="116" stroke="#dadce1"/><text class="tick" x="29" y="128">Feb 2023</text>
+    <line x1="227" y1="108" x2="227" y2="116" stroke="#dadce1"/><text class="tick" x="232" y="128">2024</text>
+    <line x1="447" y1="108" x2="447" y2="116" stroke="#dadce1"/><text class="tick" x="452" y="128">2025</text>
+    <line x1="667" y1="108" x2="667" y2="116" stroke="#dadce1"/><text class="tick" x="672" y="128">2026</text>
+  </g>
+</svg>

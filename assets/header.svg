@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="Sanskar Agarwal, full stack engineer">
+  <style>
+    .f { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .name { font-size: 64px; font-weight: 800; fill: #15181e; letter-spacing: -2px; }
+    .sub { font-size: 22px; fill: #5e6573; }
+    .line { font-size: 26px; font-weight: 600; fill: #2b44e0; opacity: 0; animation: cycle 12s infinite; }
+    .l2 { animation-delay: 4s; } .l3 { animation-delay: 8s; }
+    @keyframes cycle { 0% { opacity: 0; transform: translateY(10px); } 4% { opacity: 1; transform: none; } 30% { opacity: 1; transform: none; } 34% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 0; } }
+    .bar { animation: grow 1.2s cubic-bezier(.2,.7,.2,1) both; transform-origin: 40px 0; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .caret { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+  <rect width="900" height="220" rx="12" fill="#f7f7f5"/>
+  <rect class="bar" x="40" y="32" width="72" height="6" fill="#2b44e0"/>
+  <text class="f name" x="36" y="110">Sanskar Agarwal</text>
+  <text class="f sub" x="40" y="148">Full stack engineer · Lloyds Technology Centre</text>
+  <g class="f">
+    <text class="line" x="40" y="190">I build ETL pipelines on SQL Server</text>
+    <text class="line l2" x="40" y="190">I build REST APIs in Node.js and Express</text>
+    <text class="line l3" x="40" y="190">I build accessible React components</text>
+  </g>
+</svg>

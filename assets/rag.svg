@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="Animated RAG pipeline: documents are chunked, embedded as points, the question retrieves its nearest chunks, and an answer is generated with citations">
+  <style>
+    .f { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .h { font-size: 13px; font-weight: 700; fill: #5e6573; }
+    .chunk { font-size: 12px; }
+    /* 10s loop: 0-20% chunk, 20-45% embed, 45-70% retrieve, 70-95% answer */
+    .c { animation: chunkIn 10s infinite; opacity: 0; }
+    .c2 { animation-delay: .15s; } .c3 { animation-delay: .3s; } .c4 { animation-delay: .45s; } .c5 { animation-delay: .6s; }
+    @keyframes chunkIn { 0% { opacity: 0; transform: translateX(-10px); } 6%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+    .hit rect { animation: hit 10s infinite; }
+    @keyframes hit { 0%, 48% { fill: #ffffff; } 52%, 92% { fill: #2b44e0; } 97%, 100% { fill: #ffffff; } }
+    .hit text { animation: hitT 10s infinite; }
+    @keyframes hitT { 0%, 48% { fill: #15181e; } 52%, 92% { fill: #ffffff; } 97%, 100% { fill: #15181e; } }
+    .dot { transform-box: fill-box; transform-origin: center; animation: dot 10s infinite; transform: scale(0); }
+    @keyframes dot { 0%, 20% { transform: scale(0); } 25%, 92% { transform: scale(1); } 97%, 100% { transform: scale(0); } }
+    .d2 { animation-delay: .1s; } .d3 { animation-delay: .2s; } .d4 { animation-delay: .3s; } .d5 { animation-delay: .4s; } .d6 { animation-delay: .5s; }
+    .q { opacity: 0; animation: q 10s infinite; }
+    @keyframes q { 0%, 44% { opacity: 0; } 47%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    .ln { stroke-dasharray: 120; stroke-dashoffset: 120; animation: ln 10s infinite; }
+    @keyframes ln { 0%, 47% { stroke-dashoffset: 120; opacity: 1; } 55%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    .ans { opacity: 0; animation: ans 10s infinite; }
+    @keyframes ans { 0%, 70% { opacity: 0; transform: translateY(6px); } 74%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+    .step { font-size: 12px; font-weight: 600; fill: #a3a8b3; }
+    .s1 { animation: on 10s infinite; } .s2 { animation: on 10s 2.5s infinite; } .s3 { animation: on 10s 4.7s infinite; } .s4 { animation: on 10s 7s infinite; }
+    @keyframes on { 0% { fill: #2b44e0; } 22% { fill: #2b44e0; } 25%, 100% { fill: #a3a8b3; } }
+  </style>
+  <rect width="900" height="260" rx="12" fill="#f7f7f5"/>
+  <g class="f">
+    <text class="step s1" x="24" y="30">1. Chunk</text>
+    <text class="step s2" x="100" y="30">2. Embed</text>
+    <text class="step s3" x="180" y="30">3. Retrieve</text>
+    <text class="step s4" x="270" y="30">4. Answer</text>
+
+    <text class="h" x="24" y="62">Documents</text>
+    <g class="c hit"><rect x="24" y="72" width="226" height="26" rx="4" stroke="#dadce1"/><text class="chunk" x="34" y="89">policy.md · Refunds within 30 days</text></g>
+    <g class="c c2"><rect x="24" y="104" width="226" height="26" rx="4" fill="#fff" stroke="#dadce1"/><text class="chunk" x="34" y="121" fill="#15181e">policy.md · Gift cards excluded</text></g>
+    <g class="c c3 hit"><rect x="24" y="136" width="226" height="26" rx="4" stroke="#dadce1"/><text class="chunk" x="34" y="153">faq.md · Paid in 5–7 working days</text></g>
+    <g class="c c4"><rect x="24" y="168" width="226" height="26" rx="4" fill="#fff" stroke="#dadce1"/><text class="chunk" x="34" y="185" fill="#15181e">faq.md · Track orders in account</text></g>
+    <g class="c c5"><rect x="24" y="200" width="226" height="26" rx="4" fill="#fff" stroke="#dadce1"/><text class="chunk" x="34" y="217" fill="#15181e">terms.md · Prices include VAT</text></g>
+
+    <text class="h" x="270" y="62">Embedding space</text>
+    <rect x="270" y="72" width="300" height="154" rx="6" fill="#fff" stroke="#dadce1"/>
+    <line class="ln" x1="380" y1="150" x2="330" y2="108" stroke="#2b44e0" stroke-width="1.5"/>
+    <line class="ln" x1="380" y1="150" x2="436" y2="125" stroke="#2b44e0" stroke-width="1.5"/>
+    <circle class="dot" cx="330" cy="108" r="7" fill="#2b44e0"/>
+    <circle class="dot d2" cx="470" cy="200" r="7" fill="#9aa6ee"/>
+    <circle class="dot d3" cx="436" cy="125" r="7" fill="#2b44e0"/>
+    <circle class="dot d4" cx="530" cy="98" r="7" fill="#9aa6ee"/>
+    <circle class="dot d5" cx="520" cy="170" r="7" fill="#c4c9d4"/>
+    <circle class="dot d6" cx="310" cy="196" r="7" fill="#c4c9d4"/>
+    <g class="q"><circle cx="380" cy="150" r="7" fill="#15181e"/><text x="366" y="176" font-size="12" font-weight="600" fill="#15181e">question</text></g>
+
+    <text class="h" x="610" y="62">Answer</text>
+    <rect x="610" y="72" width="266" height="154" rx="6" fill="#fff" stroke="#dadce1"/>
+    <text x="624" y="98" font-size="12" fill="#5e6573">How long do I have to get a refund?</text>
+    <g class="ans">
+      <text x="624" y="132" font-size="14" fill="#15181e">Within 30 days of purchase</text>
+      <rect x="624" y="140" width="72" height="20" rx="3" fill="#e9ecfd"/><text x="631" y="154" font-size="12" font-weight="700" fill="#2b44e0">policy.md</text>
+      <text x="624" y="186" font-size="14" fill="#15181e">Paid out in 5–7 working days</text>
+      <rect x="624" y="194" width="58" height="20" rx="3" fill="#e9ecfd"/><text x="631" y="208" font-size="12" font-weight="700" fill="#2b44e0">faq.md</text>
+    </g>
+  </g>
+</svg>
