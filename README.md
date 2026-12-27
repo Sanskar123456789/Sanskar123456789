@@ -57,7 +57,30 @@ Open to relocating to the Netherlands, Germany, Singapore or the UAE.
 
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sanskar123456789&langs_count=6&bg_color=f7f7f5&title_color=2b44e0&text_color=15181e&hide_border=true&border_radius=12&card_width=420&custom_title=Languages%20in%20my%20public%20repos" alt="Languages in my public repos: TypeScript, JavaScript, HTML, Java, SCSS, CSS">
 
-## Featured project: [rag](https://github.com/Sanskar123456789/rag)
+## Featured projects
+
+### [BankMCP](https://github.com/Sanskar123456789/bank-mcp)
+
+A proof of concept for banking through an AI assistant. A REST API on SQLite exposes four MCP tools (log in, check balance, transfer, log out) to a Llama 3.2 model running locally through Ollama. Customers chat to check balances and move money; every transfer waits for their confirmation, uses an idempotency key and runs atomically. Passwords go to the bank API, never to the model.
+
+```mermaid
+sequenceDiagram
+    participant C as Customer
+    participant B as Chatbot
+    participant L as Llama 3.2 (Ollama, local)
+    participant M as Bank MCP server
+    participant A as Bank REST API + SQLite
+    C->>B: Transfer $25 to my other account
+    B->>L: Message + available tools
+    L->>B: Call transfer_money
+    B->>C: Confirmation card
+    C->>B: Confirm
+    B->>M: transfer_money (idempotency key)
+    M->>A: POST /accounts/:id/transfers
+    A-->>C: Updated balance
+```
+
+### [rag](https://github.com/Sanskar123456789/rag)
 
 A retrieval-augmented generation pipeline built from scratch in Node.js. It splits documents into chunks, embeds them locally with Ollama, finds the chunks closest to a question, and answers with citations to the source files.
 
